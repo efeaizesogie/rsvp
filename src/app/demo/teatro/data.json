@@ -1,0 +1,46 @@
+{
+    "couple": {
+        "bride": "Sofía",
+        "groom": "Sam",
+        "initials": "S&S"
+    },
+    "date": "2027-09-10T18:00:00",
+    "location": {
+        "name": "Villa Medicea di Artimino",
+        "address1": "Via di Papa Leone X, 28",
+        "address2": "Artimino, Florencia",
+        "googleMapsLink": "https://maps.google.com"
+    },
+    "menu": [
+        {
+            "title": "Aperitivo",
+            "desc": "Selección de antipasti toscanos",
+            "italic": "Bruschetta, crostini & affettati misti"
+        },
+        {
+            "title": "Primo",
+            "desc": "Risotto al tartufo nero di Norcia",
+            "italic": "con parmigiano reggiano 24 mesi"
+        },
+        {
+            "title": "Secondo",
+            "desc": "Filetto di manzo alla griglia",
+            "italic": "con salsa al vino rosso e verdure di stagione"
+        },
+        {
+            "title": "Dolce",
+            "desc": "Torta nuziale con crema di mascarpone",
+            "italic": "e frutti di bosco frescos"
+        }
+    ],
+    "transport": {
+        "departure": "Piazza della Signoria",
+        "departureTime": "16:00h",
+        "returnTime": "02:00h"
+    },
+    "bankDetails": {
+        "holder": "SAM & SOFIA",
+        "iban": "ES00 0000 0000 0000 0000 0000",
+        "reference": "Sam & Sofia Wedding"
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "couple": {
+        "bride": "Elisa",
+        "groom": "Jhon",
+        "names": "Elisa & Jhon"
+    },
+    "date": "2027-09-18T17:00:00",
+    "location": {
+        "name": "Villa Montalcino",
+        "hours": "From 17:00 to 02:00",
+        "googleMapsLink": "https://www.google.com/maps/search/?api=1&query=Villa%20Montalcino"
+    },
+    "schedule": [
+        {
+            "time": "17:00",
+            "title": "Arrival & Welcome Drinks",
+            "description": "Reception and welcome cocktails at the villa"
+        },
+        {
+            "time": "",
+            "title": "Ceremony",
+            "description": "The most special moment of the day"
+        },
+        {
+            "time": "",
+            "title": "Cocktail Hour & Dinner",
+            "description": "Al fresco dining under the stars"
+        },
+        {
+            "time": "",
+            "title": "Party",
+            "description": "Let's dance the night away!"
+        },
+        {
+            "time": "",
+            "title": "Last Dance",
+            "description": "Farewell and beautiful memories"
+        }
+    ],
+    "bankDetails": {
+        "holder": "ELISA & JHON",
+        "iban": "IT00 0000 0000 0000 0000 0000",
+        "reference": "Wedding Gift"
+    }
+}
