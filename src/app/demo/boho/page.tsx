@@ -8,7 +8,8 @@ export default function BohoDemo() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [isMuted, setIsMuted] = useState(true);
   const [showIntro, setShowIntro] = useState(true);
-  const [introStep, setIntroStep] = useState(0); // 0: Tap to open, 1: Envelope opening
+  const [introStep, setIntroStep] = useState(0); // 0: Preparing, 1: Ready to Tap, 2: Envelope opening
+  const [isVideoReady, setIsVideoReady] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const introVideoRef = useRef<HTMLVideoElement>(null);
 
@@ -28,17 +29,28 @@ export default function BohoDemo() {
         seconds: Math.floor((distance % (1000 * 60)) / 1000),
       });
     }, 1000);
-    return () => clearInterval(interval);
-  }, []);
+
+    // Fallback: if video takes too long, just show the envelope anyway
+    const timeout = setTimeout(() => {
+      if (introStep === 0) setIntroStep(1);
+    }, 6000);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
+  }, [introStep]);
 
   const handleStart = () => {
-    setIntroStep(1);
+    // We allow start even if video not fully ready as fallback
+    setIntroStep(2);
     if (audioRef.current) {
       audioRef.current.play().catch(e => console.log("Audio play failed:", e));
       setIsMuted(false);
     }
     if (introVideoRef.current) {
-      introVideoRef.current.play();
+      introVideoRef.current.muted = false; // Unmute for playback
+      introVideoRef.current.play().catch(e => console.log("Video play failed:", e));
     }
   };
 
@@ -59,36 +71,54 @@ export default function BohoDemo() {
   };
 
   return (
-    <div id="root" className="boho-template">
-      <audio ref={audioRef} id="bg-music" src="/assets/boho/bg-music.mp3" loop></audio>
+    <div id="root" className="boho-template overflow-x-hidden">
+      <audio ref={audioRef} id="bg-music" src="/assets/boho/bg-music.mp3" loop preload="auto"></audio>
 
       {/* Intro Overlay */}
       {showIntro && (
-        <div className={`intro-overlay ${introStep === 1 ? 'z-[100]' : 'z-[110]'}`} onClick={introStep === 0 ? handleStart : undefined}>
-          {introStep === 0 ? (
-            <div className="w-full h-full relative flex items-center justify-center bg-[#fbfaf8]">
+        <div 
+          className={`intro-overlay fixed inset-0 z-[10000] flex items-center justify-center bg-[#fbfaf8] transition-opacity duration-1000 ${introStep === 2 ? 'pointer-events-none' : 'opacity-100'}`}
+          onClick={introStep === 1 ? handleStart : undefined}
+        >
+          {/* Always render video for preloading */}
+          <video 
+            ref={introVideoRef}
+            onEnded={handleVideoEnd}
+            onLoadedData={() => {
+              setIsVideoReady(true);
+              if (introStep === 0) setIntroStep(1);
+            }}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${introStep === 2 ? 'opacity-100' : 'opacity-0'}`}
+            src="/assets/boho/intro-video.mp4"
+            poster="/assets/boho/intro-poster.jpg"
+            playsInline
+            preload="auto"
+            muted={true}
+          />
+
+          <div className={`relative z-20 w-full h-full flex flex-col items-center justify-center transition-all duration-1000 ${introStep === 2 ? 'opacity-0 pointer-events-none scale-110' : 'opacity-100'}`}>
+            <div className="relative w-full h-full flex items-center justify-center">
               <img 
                 src="/assets/boho/intro-poster.jpg" 
                 alt="Wedding Invitation Envelope" 
-                className="w-full h-full object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-500"
+                className={`w-full h-full object-cover transition-all duration-700 ${introStep === 1 ? 'cursor-pointer hover:scale-[1.02]' : 'opacity-0'}`}
               />
+              
+              
+              
+              {/* Loading State */}
+              {introStep === 0 && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#fbfaf8]">
+                  <div className="w-12 h-12 border-2 border-gold/20 border-t-gold rounded-full animate-spin mb-4" />
+                  <p className="text-[10px] tracking-[0.3em] uppercase text-gold">Preparing your experience</p>
+                </div>
+              )}
             </div>
-          ) : (
-            <video 
-              ref={introVideoRef}
-              onEnded={handleVideoEnd}
-              className="w-full h-full object-cover"
-              src="/assets/boho/intro-video.mp4"
-              poster="/assets/boho/intro-poster.jpg"
-              playsInline
-              autoPlay
-              muted={false}
-            />
-          )}
+          </div>
         </div>
       )}
 
-      <main className={`bg-background transition-opacity duration-1000 ${showIntro ? 'opacity-0' : 'opacity-100'}`}>
+      <main className={`bg-background transition-opacity duration-1000 ${showIntro && introStep !== 2 ? 'opacity-0 h-screen overflow-hidden' : 'opacity-100'}`}>
         {/* Section 1: Hero Video Background */}
         <section className="relative min-h-screen flex flex-col overflow-hidden bg-white">
           <div className="absolute inset-0 overflow-hidden">
@@ -331,3 +361,4 @@ export default function BohoDemo() {
     </div>
   );
 }
+

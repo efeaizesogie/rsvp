@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import "./teatro.css";
 import data from "./data.json";
 
 export default function TeatroDemo() {
   const [timeLeft, setTimeLeft] = useState({ days: 130, hours: 5, minutes: 51, seconds: 31 });
+  const [showIntro, setShowIntro] = useState(true);
+  const [introStep, setIntroStep] = useState(0); // 0: Click to open, 1: Opening
+  const [isVideoReady, setIsVideoReady] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     const target = new Date(data.date).getTime();
@@ -23,12 +28,80 @@ export default function TeatroDemo() {
         seconds: Math.floor((distance % (1000 * 60)) / 1000),
       });
     }, 1000);
-    return () => clearInterval(interval);
-  }, []);
+
+    const timeout = setTimeout(() => {
+      if (introStep === 0) setIntroStep(1);
+    }, 6000);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
+  }, [introStep]);
+
+  const handleOpenCurtain = () => {
+    setIntroStep(2);
+    if (audioRef.current) {
+      audioRef.current.play().catch(e => console.log("Audio play failed:", e));
+    }
+    if (videoRef.current) {
+      videoRef.current.muted = false;
+      videoRef.current.play().catch(e => console.log("Video play failed:", e));
+    }
+    setTimeout(() => {
+      setShowIntro(false);
+    }, 1500);
+  };
 
   return (
-    <div id="root" className="teatro-template">
-      <main className="bg-white">
+    <div id="root" className="teatro-template overflow-x-hidden">
+      {/* Intro Overlay */}
+      {showIntro && (
+        <div 
+          className={`fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#5C2018] transition-opacity duration-1000 ${introStep === 2 ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+          onClick={introStep === 1 ? handleOpenCurtain : undefined}
+        >
+          {/* We use a video with a poster as the curtain */}
+          <video 
+            ref={videoRef}
+            src="/assets/teatro/curtain-video.mp4" 
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${introStep === 0 ? 'opacity-0' : 'opacity-100'}`} 
+            muted 
+            playsInline 
+            loop
+            preload="auto"
+            onLoadedData={() => {
+              setIsVideoReady(true);
+              if (introStep === 0) setIntroStep(1);
+            }}
+          />
+          
+          {/* Loading State */}
+          {introStep === 0 && (
+            <div className="relative z-20 flex flex-col items-center text-center">
+              <div className="w-16 h-16 border-2 border-white/20 border-t-white rounded-full animate-spin mb-6" />
+              <p className="font-display text-[10px] tracking-[0.4em] uppercase text-white/60">Preparing the Premiere</p>
+            </div>
+          )}
+
+          <div className="absolute inset-0 bg-black/20" />
+          
+          <div className={`relative z-10 text-center transition-all duration-700 ${introStep === 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
+            <div className="mb-6">
+              <span className="font-script text-white text-5xl md:text-7xl block mb-2">The Grand Premiere</span>
+              <div className="h-px w-24 bg-white/40 mx-auto" />
+            </div>
+            
+            <button 
+              className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-display uppercase tracking-[0.3em] text-xs hover:bg-white/20 transition-all duration-300 cursor-pointer hover:scale-105"
+            >
+              Open the Curtain
+            </button>
+          </div>
+        </div>
+      )}
+
+      <main className={`bg-white transition-opacity duration-1000 ${showIntro && introStep !== 2 ? 'opacity-0 h-screen overflow-hidden' : 'opacity-100'}`}>
         {/* Language Switcher */}
         <div className="fixed top-4 right-4 z-[9999] flex items-center gap-1 backdrop-blur-sm rounded-full p-1 transition-all duration-300" style={{ backgroundColor: "rgba(250, 248, 245, 0.95)", border: "1px solid rgba(92, 32, 24, 0.2)" }}>
           <button className="px-3 py-1.5 text-xs font-medium rounded-full transition-all duration-200 bg-[#5C2018] text-white">EN</button>
@@ -36,7 +109,7 @@ export default function TeatroDemo() {
         </div>
 
         {/* Audio (Hidden) */}
-        <audio src="/assets/teatro/intro-music.mp3" loop preload="auto"></audio>
+        <audio ref={audioRef} src="/assets/teatro/intro-music.mp3" loop preload="auto"></audio>
         
         {/* Audio Toggle */}
         <div className="fixed bottom-6 right-6 z-50">
@@ -71,7 +144,7 @@ export default function TeatroDemo() {
           </div>
         </section>
 
-        {/* Reveal Date Section */}
+        {/* ... rest of the content ... */}
         <section className="min-h-screen flex flex-col items-center justify-center py-8 px-8 bg-[#FAF8F5]">
           <div className="text-center mb-8">
             <h2 className="font-script text-4xl md:text-5xl mb-4 text-[#5C2018]">Reveal</h2>
@@ -82,14 +155,12 @@ export default function TeatroDemo() {
               <div key={i} className="relative flex flex-col items-center">
                 <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden bg-white border border-[#5C2018]/10 flex items-center justify-center">
                    <span className="font-display text-2xl md:text-3xl text-[#5C2018]">{part}</span>
-                   {/* In a real implementation we would add the scratch canvas here */}
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Countdown Section */}
         <section className="py-12 bg-white flex flex-col items-center justify-center px-8">
           <div className="text-center mb-10">
             <h2 className="font-script text-4xl md:text-5xl mb-2 text-[#5C2018]">Countdown</h2>
@@ -112,7 +183,6 @@ export default function TeatroDemo() {
           <p className="font-body text-sm tracking-wide mt-10 text-[#5C2018]">until the big day</p>
         </section>
 
-        {/* Venue Section */}
         <section className="bg-white flex flex-col items-center justify-start pt-8 pb-12 px-8">
           <div className="text-center mb-4">
             <p className="font-body text-sm tracking-[0.15em] uppercase text-[#5C2018]">The celebration will take place at</p>
@@ -135,7 +205,6 @@ export default function TeatroDemo() {
           </div>
         </section>
 
-        {/* Menu Section */}
         <section className="flex flex-col items-center justify-center py-8 px-4 bg-[#FAF8F5]">
           <div className="relative w-full max-w-md md:max-w-lg">
             <img src="/assets/teatro/menu-frame.png" alt="" className="w-full h-auto" />
@@ -154,7 +223,6 @@ export default function TeatroDemo() {
           </div>
         </section>
 
-        {/* Dress Code Section */}
         <section className="bg-white flex flex-col items-center justify-center py-12 px-8">
           <div className="text-center mb-8">
             <h2 className="font-display text-5xl md:text-6xl tracking-wide text-[#5C2018]">Dress Code</h2>
@@ -173,7 +241,6 @@ export default function TeatroDemo() {
           </div>
         </section>
 
-        {/* Gifts Section */}
         <section className="flex flex-col items-center justify-center py-12 px-8 bg-[#FAF8F5]">
           <div className="text-center mb-12">
             <p className="font-body text-xs tracking-[0.2em] uppercase mb-4 text-[#5C2018]">Wedding registry</p>
@@ -196,7 +263,6 @@ export default function TeatroDemo() {
           </div>
         </section>
 
-        {/* Transport Section */}
         <section className="bg-white flex flex-col items-center justify-center py-12 px-8">
           <div className="text-center mb-12">
             <p className="font-body text-xs tracking-[0.2em] uppercase mb-4 text-[#5C2018]">How to get there</p>
@@ -219,7 +285,6 @@ export default function TeatroDemo() {
           </div>
         </section>
 
-        {/* RSVP Section */}
         <section id="rsvp" className="py-16 px-6 bg-[#FAF8F5]">
           <div className="max-w-xl mx-auto">
             <div className="text-center mb-10">
@@ -244,7 +309,6 @@ export default function TeatroDemo() {
           </div>
         </section>
 
-        {/* Footer */}
         <section className="py-12 bg-white flex flex-col items-center justify-center px-6">
            <div className="text-center">
               <p className="font-script text-4xl text-[#5C2018]">{data.couple.groom} & {data.couple.bride}</p>
@@ -254,3 +318,4 @@ export default function TeatroDemo() {
     </div>
   );
 }
+
