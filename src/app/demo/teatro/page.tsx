@@ -6,9 +6,9 @@ import data from "./data.json";
 
 export default function TeatroDemo() {
   const [timeLeft, setTimeLeft] = useState({ days: 130, hours: 5, minutes: 51, seconds: 31 });
-  const [showIntro, setShowIntro] = useState(true);
-  const [introStep, setIntroStep] = useState(0); // 0: Click to open, 1: Opening
+  const [introStep, setIntroStep] = useState(0); // 0: Preparing, 1: Ready to Tap, 2: Opening
   const [isVideoReady, setIsVideoReady] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -39,69 +39,37 @@ export default function TeatroDemo() {
     };
   }, [introStep]);
 
-  const handleOpenCurtain = () => {
+  const handleStart = () => {
     setIntroStep(2);
+    setHasOpened(true);
     if (audioRef.current) {
       audioRef.current.play().catch(e => console.log("Audio play failed:", e));
     }
     if (videoRef.current) {
       videoRef.current.muted = false;
+      videoRef.current.loop = false;
       videoRef.current.play().catch(e => console.log("Video play failed:", e));
     }
-    setTimeout(() => {
-      setShowIntro(false);
-    }, 1500);
   };
 
   return (
     <div id="root" className="teatro-template overflow-x-hidden">
-      {/* Intro Overlay */}
-      {showIntro && (
+      {/* Interaction Trigger Overlay */}
+      {!hasOpened && (
         <div 
-          className={`fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#5C2018] transition-opacity duration-1000 ${introStep === 2 ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
-          onClick={introStep === 1 ? handleOpenCurtain : undefined}
+          className="fixed inset-0 z-[10000] flex items-center justify-center cursor-pointer"
+          onClick={introStep === 1 ? handleStart : undefined}
         >
-          {/* We use a video with a poster as the curtain */}
-          <video 
-            ref={videoRef}
-            src="/assets/teatro/curtain-video.mp4" 
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${introStep === 0 ? 'opacity-0' : 'opacity-100'}`} 
-            muted 
-            playsInline 
-            loop
-            preload="auto"
-            onLoadedData={() => {
-              setIsVideoReady(true);
-              if (introStep === 0) setIntroStep(1);
-            }}
-          />
-          
-          {/* Loading State */}
           {introStep === 0 && (
-            <div className="relative z-20 flex flex-col items-center text-center">
+            <div className="fixed inset-0 bg-[#5C2018] z-[10001] flex flex-col items-center justify-center">
               <div className="w-16 h-16 border-2 border-white/20 border-t-white rounded-full animate-spin mb-6" />
               <p className="font-display text-[10px] tracking-[0.4em] uppercase text-white/60">Preparing the Premiere</p>
             </div>
           )}
-
-          <div className="absolute inset-0 bg-black/20" />
-          
-          <div className={`relative z-10 text-center transition-all duration-700 ${introStep === 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
-            <div className="mb-6">
-              <span className="font-script text-white text-5xl md:text-7xl block mb-2">The Grand Premiere</span>
-              <div className="h-px w-24 bg-white/40 mx-auto" />
-            </div>
-            
-            <button 
-              className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-display uppercase tracking-[0.3em] text-xs hover:bg-white/20 transition-all duration-300 cursor-pointer hover:scale-105"
-            >
-              Open the Curtain
-            </button>
-          </div>
         </div>
       )}
 
-      <main className={`bg-white transition-opacity duration-1000 ${showIntro && introStep !== 2 ? 'opacity-0 h-screen overflow-hidden' : 'opacity-100'}`}>
+      <main className="bg-white">
         {/* Language Switcher */}
         <div className="fixed top-4 right-4 z-[9999] flex items-center gap-1 backdrop-blur-sm rounded-full p-1 transition-all duration-300" style={{ backgroundColor: "rgba(250, 248, 245, 0.95)", border: "1px solid rgba(92, 32, 24, 0.2)" }}>
           <button className="px-3 py-1.5 text-xs font-medium rounded-full transition-all duration-200 bg-[#5C2018] text-white">EN</button>
@@ -123,9 +91,21 @@ export default function TeatroDemo() {
         </div>
         
         {/* Hero Section */}
-        <section className="relative h-screen w-full cursor-pointer overflow-hidden">
-          <video src="/assets/teatro/curtain-video.mp4" className="absolute inset-0 w-full h-full object-cover block" autoPlay loop muted playsInline preload="auto"></video>
-          <div className="absolute inset-0 flex items-center justify-center">
+        <section className="relative h-screen w-full overflow-hidden">
+          <video 
+            ref={videoRef}
+            src="/assets/teatro/curtain-video.mp4" 
+            className="absolute inset-0 w-full h-full object-cover block" 
+            muted 
+            playsInline 
+            preload="auto"
+            onLoadedData={() => {
+              setIsVideoReady(true);
+              if (introStep === 0) setIntroStep(1);
+            }}
+          />
+          
+          <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ${hasOpened ? 'opacity-100' : 'opacity-0'}`}>
             <div className="flex flex-col items-center text-center max-w-[55%] md:max-w-[45%] lg:max-w-[40%] px-4 pt-4">
               <p className="font-display text-[8px] md:text-[10px] tracking-[0.15em] uppercase mb-4 text-[#5C2018]">You are cordially invited to celebrate the wedding of</p>
               <h1 className="font-script text-6xl md:text-7xl lg:text-8xl mb-0 leading-none text-[#5C2018]">{data.couple.groom}</h1>
@@ -133,10 +113,10 @@ export default function TeatroDemo() {
               <h1 className="font-script text-6xl md:text-7xl lg:text-8xl mb-10 leading-none text-[#5C2018]">{data.couple.bride}</h1>
             </div>
           </div>
-          <div className="absolute bottom-40 left-0 right-0 flex justify-center px-4">
+          <div className={`absolute bottom-40 left-0 right-0 flex justify-center px-4 transition-opacity duration-1000 ${hasOpened ? 'opacity-100' : 'opacity-0'}`}>
             <p className="font-display text-[11px] md:text-sm tracking-[0.12em] uppercase leading-relaxed text-center max-w-[85%] md:max-w-[70%] lg:max-w-[60%] text-[#5C2018]">We would like to invite you to celebrate with us the most special day of our lives. It would be an honor to have you present at this important moment.</p>
           </div>
-          <div className="absolute bottom-8 left-0 right-0 flex justify-center">
+          <div className={`absolute bottom-8 left-0 right-0 flex justify-center transition-opacity duration-1000 ${hasOpened ? 'opacity-100' : 'opacity-0'}`}>
             <div className="flex flex-col items-center">
               <p className="font-display text-[10px] tracking-[0.2em] uppercase mb-2 text-[#5C2018]">Scroll</p>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5C2018" strokeWidth="1.5"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
