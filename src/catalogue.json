@@ -1,15 +1,9 @@
 [
     {
-        "title": "Ethereal Blooms",
-        "demoLink": "/rsvp",
-        "imageSrc": "/images/rsvp-bg.png",
-        "description": "A luxury minimalist design with soft silk drapes and delicate florals."
-    },
-    {
         "title": "La Maison Dorée",
-        "demoLink": "https://www.thedigitalyes.com/demo/maison-doree",
+        "demoLink": "/demo/maison-doree",
         "imageSrc": "https://www.thedigitalyes.com/assets/theme-maison-doree-thumb-vMMxkIdI.jpg",
-        "description": "An invitation inspired by a dreamlike floral mansion: white roses, classical..."
+        "description": "An invitation inspired by a dreamlike floral mansion: white roses, classical columns, and gold accents."
     },
     {
         "title": "Teatro",

@@ -1,0 +1,32 @@
+{
+    "couple": {
+        "groom": "Richard",
+        "bride": "Diana"
+    },
+    "date": "2027-07-10T00:00:00.000Z",
+    "location": {
+        "name": "The Peninsula Paris",
+        "address1": "19 Avenue Kléber",
+        "address2": "75116 Paris, France"
+    },
+    "itinerary": [
+        {
+            "time": "4:00 PM",
+            "event": "Wedding Ceremony",
+            "location": "St. George's Cathedral",
+            "icon": "flower-vase.png"
+        },
+        {
+            "time": "6:30 PM",
+            "event": "Reception & Cocktails",
+            "location": "Terrace, The Peninsula",
+            "icon": "flower-stand.png"
+        },
+        {
+            "time": "8:30 PM",
+            "event": "Gala Dinner",
+            "location": "Le Grand Salon",
+            "icon": "candles.png"
+        }
+    ]
+}

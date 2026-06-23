@@ -1,0 +1,138 @@
+@import url("https://use.typekit.net/jzm0juw.css");
+
+:root {
+  --maison-cream: #fbfaf8;
+  --maison-gold: #c5a363;
+  --maison-text: #2d2d2d;
+  --maison-border: rgba(197, 163, 99, 0.2);
+  --color-lime-900: #365314; /* For names in hero */
+}
+
+.maison-template {
+  font-family: 'mrs-eaves', serif;
+  background-color: var(--maison-cream);
+  color: var(--maison-text);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: 'parfumerie-script', cursive;
+}
+
+.font-body {
+  font-family: 'mrs-eaves', serif;
+}
+
+.text-gold {
+  color: var(--maison-gold);
+}
+
+/* Intro Overlay */
+.maison-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: #fbfaf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.maison-intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sections */
+.section-padding {
+  padding: 5rem 1.5rem;
+}
+
+.section-title {
+  font-family: 'parfumerie-script', cursive;
+  font-size: 3rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  color: var(--maison-text);
+}
+
+/* Cards */
+.maison-card {
+  background: rgba(45, 45, 45, 0.03);
+  border: 1px solid rgba(45, 45, 45, 0.1);
+  border-radius: 1.5rem;
+  padding: 2.5rem 1.5rem;
+  position: relative;
+}
+
+/* Itinerary Timeline */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background: rgba(45, 45, 45, 0.15);
+  top: 1rem;
+  bottom: 0;
+}
+
+/* Curtains */
+.curtain {
+  position: absolute;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Animations */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s infinite ease-in-out;
+}
+
+/* Custom Dividers */
+.maison-divider {
+  width: 2rem;
+  height: 1px;
+  background: rgba(90, 95, 90, 0.6);
+}
+
+/* RSVP Form Styles */
+.maison-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(45, 45, 45, 0.1);
+  padding: 0.75rem 0;
+  font-family: 'mrs-eaves', serif;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.maison-input:focus {
+  border-bottom-color: var(--maison-gold);
+}
+
+.maison-btn {
+  background: transparent;
+  border: 1px solid var(--maison-gold);
+  color: var(--maison-text);
+  padding: 1rem 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.7rem;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.maison-btn:hover {
+  background: var(--maison-gold);
+  color: white;
+}
