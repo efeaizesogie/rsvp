@@ -25,15 +25,15 @@
     },
     {
         "title": "Boho",
-        "demoLink": "https://www.thedigitalyes.com/demo/boho",
+        "demoLink": "/demo/boho",
         "imageSrc": "https://www.thedigitalyes.com/__l5e/assets-v1/755cfb7a-c73d-4c65-8707-6740e7690d50/theme-boho-mockup.png",
-        "description": ""
+        "description": "An organic and free-spirited design with watercolor florals and earthy tones."
     },
     {
         "title": "Royal",
-        "demoLink": "https://www.thedigitalyes.com/demo/royal",
+        "demoLink": "/demo/royal",
         "imageSrc": "https://www.thedigitalyes.com/assets/theme-royal-mockup-DdvHLywx.webp",
-        "description": ""
+        "description": "A sophisticated and timeless design with classic typography and elegant flourishes."
     },
     {
         "title": "Minimal Fun",

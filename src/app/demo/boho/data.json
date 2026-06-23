@@ -1,0 +1,50 @@
+{
+    "couple": {
+        "groom": "Ethan",
+        "bride": "Olivia"
+    },
+    "date": "2026-09-06T00:00:00.000Z",
+    "location": {
+        "name": "Philippines",
+        "address1": "September 6, 2026",
+        "address2": "Philippines"
+    },
+    "events": [
+        {
+            "title": "Welcome Dinner",
+            "date": "Friday · 5 September 2026"
+        },
+        {
+            "title": "Wedding Day",
+            "date": "Saturday · 6 September 2026"
+        }
+    ],
+    "travel": {
+        "airports": [
+            {
+                "code": "MNL",
+                "name": "Ninoy Aquino International Airport",
+                "location": "Manila"
+            },
+            {
+                "code": "CRK",
+                "name": "Clark International Airport",
+                "location": "Pampanga"
+            }
+        ]
+    },
+    "faqs": [
+        {
+            "question": "When should we book flights?",
+            "answer": "We recommend booking your flights at least 3-4 months in advance to get the best rates."
+        },
+        {
+            "question": "Will accommodation details be provided?",
+            "answer": "Yes, we will provide a list of recommended hotels and resorts nearby soon."
+        },
+        {
+            "question": "Can I bring a plus one?",
+            "answer": "Due to venue capacity, we can only accommodate those named on the invitation."
+        }
+    ]
+}

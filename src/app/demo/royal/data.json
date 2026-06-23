@@ -1,0 +1,40 @@
+{
+    "couple": {
+        "groom": "Pedro",
+        "bride": "Andrea"
+    },
+    "date": "2027-09-10T00:00:00.000Z",
+    "location": {
+        "name": "Hedsor House",
+        "address1": "Hedsor Park, Taplow",
+        "address2": "Buckinghamshire SL6 0HX",
+        "city": "London",
+        "country": "United Kingdom"
+    },
+    "events": [
+        {
+            "title": "The Wedding Ceremony",
+            "time": "3:00 PM",
+            "date": "Friday, September 10, 2027",
+            "desc": "St. Nicholas Church, Taplow",
+            "icon": "wedding-rings.png"
+        },
+        {
+            "title": "Reception & Dinner",
+            "time": "5:30 PM",
+            "date": "Friday, September 10, 2027",
+            "desc": "Hedsor House",
+            "icon": "champagne-tower.png"
+        }
+    ],
+    "transport": {
+        "departure": "London Victoria",
+        "departureTime": "1:00 PM",
+        "returnTime": "12:00 AM"
+    },
+    "bankDetails": {
+        "holder": "Andrea & Pedro",
+        "iban": "GB29 1234 5678 9012 3456 78",
+        "reference": "WEDDING GIFT"
+    }
+}

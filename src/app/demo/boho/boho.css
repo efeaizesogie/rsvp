@@ -1,0 +1,145 @@
+@import url("https://use.typekit.net/ctm5wkx.css");
+
+:root {
+  --sage-dark: #3a4d39;
+  --gold: #c5a059;
+  --gold-dark: #a67c37;
+  --ivory: #faf9f6;
+  --background: #f4f1ea;
+}
+
+.boho-template {
+  font-family: 'metallophile-sp8', sans-serif;
+  color: var(--sage-dark);
+}
+
+.boho-template .font-script {
+  font-family: 'oddity-script', cursive;
+}
+
+.boho-template .font-display {
+  font-family: 'eckmannpsych-small', serif;
+}
+
+.boho-template .font-body {
+  font-family: 'metallophile-sp8', sans-serif;
+}
+
+.boho-template .font-subtitle {
+  font-family: 'eckmannpsych-small', serif;
+}
+
+.boho-template .bg-background {
+  background-color: var(--background);
+}
+
+.boho-template .bg-ivory {
+  background-color: var(--ivory);
+}
+
+.boho-template .text-sage-dark {
+  color: var(--sage-dark);
+}
+
+.boho-template .text-gold {
+  color: var(--gold);
+}
+
+.boho-template .text-gold-dark {
+  color: var(--gold-dark);
+}
+
+.boho-template .border-gold {
+  border-color: var(--gold);
+}
+
+.boho-template .bg-gold {
+  background-color: var(--gold);
+}
+
+.boho-template .section-heading {
+  font-family: 'eckmannpsych-small', serif;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  color: var(--sage-dark);
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .boho-template .section-heading {
+    font-size: 3.5rem;
+  }
+}
+
+.boho-template .section-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.75rem;
+  color: var(--gold-dark);
+  font-weight: 500;
+}
+
+.boho-template .card-refined {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.boho-template .animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Intro Transition */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intro-content {
+  position: absolute;
+  z-index: 110;
+  text-align: center;
+  color: var(--sage-dark);
+}
+
+.reveal-btn {
+  background: white;
+  color: var(--gold-dark);
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-family: 'eckmannpsych-small', serif;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border: 1px solid var(--gold);
+  transition: all 0.3s ease;
+}
+
+.reveal-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+}
+
+.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 1s;
+}

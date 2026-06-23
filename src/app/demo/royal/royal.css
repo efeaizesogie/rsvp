@@ -1,0 +1,100 @@
+@import url("https://use.typekit.net/xoc5iak.css");
+
+:root {
+  --royal-blue: #002366;
+  --royal-gold: #d4af37;
+  --royal-cream: #f9f6f0;
+  --royal-text: #1a1a1a;
+}
+
+.royal-template {
+  font-family: 'arek-armenian', serif;
+  color: var(--royal-text);
+  background-color: var(--royal-cream);
+}
+
+.royal-template .font-display {
+  font-family: 'sweet-fancy-script', cursive;
+}
+
+.royal-template .font-body {
+  font-family: 'arek-armenian', serif;
+}
+
+.royal-template .text-royal-blue {
+  color: var(--royal-blue);
+}
+
+.royal-template .text-royal-gold {
+  color: var(--royal-gold);
+}
+
+.royal-template .bg-textured {
+  background-image: url('/assets/royal/textured-paper.png');
+  background-repeat: repeat;
+}
+
+/* Section Header Styles */
+.royal-template .section-heading {
+  font-family: 'sweet-fancy-script', cursive;
+  font-size: 3.5rem;
+  color: var(--royal-blue);
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .royal-template .section-heading {
+    font-size: 5rem;
+  }
+}
+
+/* Intro Transition */
+.royal-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: #f9f6f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.royal-intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.royal-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 210;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.royal-template .animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.royal-template .gallery-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
